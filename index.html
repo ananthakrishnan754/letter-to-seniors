@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Letters to Seniors - Choose an Envelope</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Dancing+Script:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary-fixed-variant": "#5b4137",
+                "inverse-on-surface": "#f2f2d9",
+                "surface-dim": "#dbdcc3",
+                "on-secondary-container": "#7a532a",
+                "surface-container-high": "#eaead1",
+                "primary-container": "#8d6e63",
+                "tertiary-fixed": "#dbe7c8",
+                "inverse-surface": "#303221",
+                "on-primary-fixed": "#2b160f",
+                "primary-fixed": "#ffdbce",
+                "on-surface-variant": "#504441",
+                "surface-variant": "#e4e4cc",
+                "on-surface": "#1b1d0e",
+                "secondary-container": "#ffca98",
+                "tertiary-fixed-dim": "#bfcbad",
+                "on-tertiary-fixed": "#151e0b",
+                "on-error": "#ffffff",
+                "outline-variant": "#d4c3be",
+                "on-background": "#1b1d0e",
+                "background": "#fbfbe2",
+                "surface-bright": "#fbfbe2",
+                "surface-container": "#efefd7",
+                "inverse-primary": "#e4beb2",
+                "on-secondary": "#ffffff",
+                "secondary-fixed": "#ffdcbd",
+                "secondary-fixed-dim": "#f0bd8b",
+                "primary": "#72564c",
+                "on-tertiary-container": "#fdfff1",
+                "surface-tint": "#75584d",
+                "surface": "#fbfbe2",
+                "tertiary-container": "#6e7960",
+                "surface-container-low": "#f5f5dc",
+                "tertiary": "#566048",
+                "on-error-container": "#93000a",
+                "on-secondary-fixed": "#2c1600",
+                "secondary": "#7d562d",
+                "surface-container-highest": "#e4e4cc",
+                "on-tertiary": "#ffffff",
+                "primary-fixed-dim": "#e4beb2",
+                "error-container": "#ffdad6",
+                "error": "#ba1a1a",
+                "outline": "#827470",
+                "on-tertiary-fixed-variant": "#404a34",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed-variant": "#623f18",
+                "on-primary": "#ffffff",
+                "on-primary-container": "#fffcff"
+              },
+              fontFamily: {
+                "headline": ["Newsreader"],
+                "body": ["Plus Jakarta Sans"],
+                "label": ["Plus Jakarta Sans"],
+                "signature": ["Dancing Script"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+    <style>
+        body {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuClLQcKePNh8fH4zQDaLe0BtMnytC5x7wgdR7s7nHyD6zMkXwWaJwhfC6xlKb113NerLAdscwGHVWvg2dpMpiuEMCvN8HSulGjuB66pSNiQT9bgWnr6rDZPJLrapz6bLc2L69NJ7kcrXWFM7J9NfNmQt7V69iop2tqojEHcIctunyby_n-qt-w_-q2Cmr-zNGz6jGULjEvxDWLIvEWjw7-qX6OLTxiCaa9uflCrFVt-q8DZMOqC1pu4tb0eoXtmnPcZ8Og0C2pfbOE);
+            background-size: 400px;
+            background-repeat: repeat;
+            background-attachment: fixed;
+            background-color: #fbfbe2;
+            min-height: max(884px, 100dvh);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+            vertical-align: middle;
+        }
+        .envelope-shadow {
+            filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.12)) drop-shadow(0 5px 5px rgba(0, 0, 0, 0.08));
+        }
+        .handwritten-text {
+            mix-blend-mode: multiply;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-white/60 backdrop-blur-md border-b border-outline-variant/20">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">menu</span>
+            <h1 class="font-headline italic text-2xl text-[#72564c]">Letters to Seniors</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center border-2 border-surface-container">
+            <img alt="Student Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXAEhrlFhBJoeZDzY4D8YSDN2yeYppMQoUVZtMNOPj1pg5jhmp0LS7iCKc1ox6NgcaXxe4n-Cf3uyCBsC8nHbqR2Z9bzhIjoR_P5vYP6YA2sM7qgdJ5c8lvHuXEVDfI4XCHPL2ZRO0QiEbEfANo1tLCW5OkK63i0IX9HwcJNKP2aPb7Xj4MXDcB-wQU6DEHI9I8Ct9OssqOVcnDIKWmfhtQxPrG-ZV-jHm92YF40hm8M4D2XXktVtnup8ZPE3lbUV9SE3-n_1UTw8"/>
+        </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="pt-24 pb-32 px-6 max-w-lg mx-auto min-h-screen">
+        <!-- Hero Section -->
+        <section class="mb-12 text-center">
+            <h2 class="font-headline font-bold text-3xl text-primary mb-3 leading-tight">Write a Letter to Your Seniors 💌</h2>
+            <p class="font-body text-on-surface-variant text-lg opacity-80">Choose a name and leave your message</p>
+        </section>
+
+        <!-- Envelope Grid -->
+        <div id="seniors-grid" class="space-y-12 flex flex-col items-center">
+            <!-- Dynamically loaded envelopes will go here -->
+            <div id="loading" class="text-primary italic animate-pulse">Loading envelopes...</div>
+        </div>
+
+        <!-- Pagination/Load More -->
+        <div class="mt-16 text-center">
+            <button id="view-more-btn" class="inline-flex items-center gap-2 px-8 py-3 bg-white text-primary font-bold rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 border border-outline-variant/30">
+                <span class="material-symbols-outlined text-xl">auto_stories</span>
+                View More Seniors
+            </button>
+        </div>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-white/90 backdrop-blur-md border-t border-outline-variant/20 rounded-t-[1.5rem] shadow-[0_-4px_20px_rgba(27,29,14,0.04)]">
+        <a class="flex flex-col items-center justify-center text-[#72564c] bg-[#72564c]/10 rounded-full px-4 py-1 active:scale-90 duration-200" href="index.html">
+            <span class="material-symbols-outlined mb-1">drafts</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Envelopes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#1b1d0e]/40 hover:text-[#7d562d] transition-colors" href="write.html">
+            <span class="material-symbols-outlined mb-1">edit_note</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Write</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#1b1d0e]/40 hover:text-[#7d562d] transition-colors" href="#">
+            <span class="material-symbols-outlined mb-1">history</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">History</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col items-center gap-4 text-center py-12 pb-32">
+        <div class="font-headline text-lg text-[#72564c]">Letters to Seniors</div>
+        <div class="flex gap-6">
+            <a class="font-['Plus_Jakarta_Sans'] text-sm italic text-[#1b1d0e]/50 hover:text-[#72564c] transition-all no-underline" href="#">Privacy</a>
+            <a class="font-['Plus_Jakarta_Sans'] text-sm italic text-[#1b1d0e]/50 hover:text-[#72564c] transition-all no-underline" href="#">Archive</a>
+            <a class="font-['Plus_Jakarta_Sans'] text-sm italic text-[#1b1d0e]/50 hover:text-[#72564c] transition-all no-underline" href="#">Contact</a>
+        </div>
+        <p class="font-['Plus_Jakarta_Sans'] text-xs italic text-[#72564c] opacity-60">© 2024 Letters to Seniors • Handcrafted with love</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="index.js" type="module"></script>
+</body>
+</html>

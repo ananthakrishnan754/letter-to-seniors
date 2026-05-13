@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Write your letter to Margaret</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Dancing+Script:wght@400;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        }
+
+        .ruled-paper {
+            background-color: #fffdf0;
+            background-image: linear-gradient(#e5e5e5 0.1em, transparent 0.1em);
+            background-size: 100% 2.5rem;
+            line-height: 2.5rem;
+            padding-top: 2.5rem;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBWCXgco7d-S2syoAJP7V0VDM-PGtpb_TjLa4NgnMH_UpIdlEMlO1DI9i_93gjyprwqLF4gABEDn8JmndeBniNbwvdJiZPgi2PwOCok8B1I6hc9pkgZWxH2Odflr05flEDylgI2aYll5sfzVEIC0ffsA6MQoZz5SAp0_cm7xdKORjbKk4w5DwHkX8C2VHE3V8lliyOq19n1iftxbSMrJ98MzoPlW5Nh8w7s2xCCWXwwxP4cNReR-cW_iFlDxd4hliDqiaNYnl02x4s)
+        }
+
+        body {
+            background-color: #fbfbe2;
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+    <div class="grain-overlay"></div>
+
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#fbfbe2] dark:bg-[#1b1d0e]/80 backdrop-blur-md">
+        <button class="flex items-center justify-center text-[#72564c] opacity-80 transition-all">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="font-headline font-medium text-lg text-[#72564c]">Letters to Seniors</h1>
+        <div
+            class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-xs font-bold">
+            SP</div>
+        <div class="absolute bottom-0 left-0 bg-[#f5f5dc] h-px w-full"></div>
+    </header>
+
+    <main class="flex-grow pt-24 pb-32 px-4 max-w-md mx-auto w-full">
+        <!-- Back Button -->
+        <button onclick="history.back()"
+            class="flex items-center gap-2 mb-6 text-primary font-headline italic text-lg hover:opacity-70 transition-all">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back
+        </button>
+
+        <!-- Title Section -->
+        <div class="mb-8 space-y-2">
+            <h2 id="recipient-title" class="font-headline text-3xl text-on-surface leading-tight">Write your letter
+                to...</h2>
+            <p id="recipient-tip" class="text-on-surface-variant text-sm font-medium">Share a warm memory or a kind word
+                today.</p>
+        </div>
+
+        <!-- Notebook UI -->
+        <div
+            class="relative bg-surface-container-lowest shadow-[0_12px_32px_rgba(27,29,14,0.06)] rounded-xl overflow-hidden border border-outline-variant/20 rotate-1 transform-gpu">
+            <div class="absolute top-0 left-12 h-full w-px bg-red-200"></div>
+            <div class="ruled-paper min-h-[500px] px-8 py-4">
+                <div class="space-y-0">
+                    <div class="flex items-end gap-2 mb-6">
+                        <span id="salutation" class="font-script text-2xl text-secondary pt-2">Dear Senior,</span>
+                    </div>
+                    <textarea id="message-input"
+                        class="w-full bg-transparent border-none focus:ring-0 p-0 text-on-surface font-body text-lg leading-[2.5rem] resize-none min-h-[400px] placeholder:text-outline-variant/50"
+                        placeholder="Start typing your heart out here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Letter Metadata -->
+        <div class="mt-10 space-y-6">
+            <div class="space-y-2">
+                <label class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-bold">Your Name
+                    (optional)</label>
+                <input id="sender-input"
+                    class="w-full bg-surface-container-lowest border-none rounded-xl py-3 px-4 shadow-sm ring-1 ring-outline-variant/20 focus:ring-primary transition-all"
+                    placeholder="e.g. A Friend" type="text" />
+            </div>
+
+            <div
+                class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+                <div class="flex flex-col">
+                    <span class="font-label text-sm font-semibold text-on-surface">Send anonymously</span>
+                    <span class="text-xs text-on-surface-variant">Your name won't be shown</span>
+                </div>
+                <button id="anonymous-toggle"
+                    class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-outline-variant/30">
+                    <span id="toggle-thumb"
+                        class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="mt-12">
+            <button id="submit-btn"
+                class="w-full bg-primary text-on-primary py-5 rounded-full font-headline text-xl font-semibold shadow-lg hover:bg-primary-container transition-all flex items-center justify-center gap-3 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+                Seal the Letter 💌
+            </button>
+            <p id="error-message" class="text-center mt-2 text-error text-sm hidden">Please write a message before
+                sealing.</p>
+            <p class="text-center mt-4 text-on-surface-variant font-label text-xs italic">By sealing, your letter will
+                be reviewed and sent to the senior's care home.</p>
+        </div>
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-white/90 backdrop-blur-md border-t border-[#d4c3be]/20 shadow-[0_-4px_20px_rgba(27,29,14,0.04)]">
+        <a class="flex flex-col items-center justify-center text-[#1b1d0e]/40 hover:text-[#7d562d] transition-colors"
+            href="index.html">
+            <span class="material-symbols-outlined mb-1">drafts</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Envelopes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#72564c] bg-[#72564c]/10 rounded-full px-4 py-1"
+            href="write.html">
+            <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">Write</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[#1b1d0e]/40 hover:text-[#7d562d] transition-colors"
+            href="#">
+            <span class="material-symbols-outlined mb-1">history</span>
+            <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium">History</span>
+        </a>
+    </nav>
+
+    <script src="write.js" type="module"></script>
+</body>
+
+</html>

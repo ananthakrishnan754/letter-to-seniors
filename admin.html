@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Seniors Admin - Letters to Seniors</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fbfbe2;
+            color: #1b1d0e;
+        }
+
+        .paper-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        /* Remove #login-overlay to prevent flex overriding Tailwind's hidden */
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- Password Overlay -->
+    <div id="login-overlay" class="fixed inset-0 bg-[#fbfbe2] z-[9999] flex flex-col items-center justify-center">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl w-[90%] max-w-sm text-center space-y-6">
+            <h2 class="font-headline text-2xl sm:text-3xl text-primary italic leading-tight">Admin Access</h2>
+            <p class="text-xs sm:text-sm text-on-surface-variant">Please enter the administrator password to continue.
+            </p>
+            <input id="admin-password" type="password"
+                class="w-full rounded-xl border-outline-variant/30 py-3 px-4 focus:ring-primary text-center"
+                placeholder="Password..." />
+            <button id="login-btn"
+                class="w-full bg-primary text-on-primary py-3 rounded-full font-bold shadow-lg active:scale-95 transition-all">Unlock
+                Dashboard</button>
+            <p id="login-error" class="text-xs text-error hidden">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 paper-grain z-[100]"></div>
+
+    <!-- Admin Content (Hidden until login) -->
+    <div id="admin-content" class="hidden">
+        <aside
+            class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-[#f5f5dc] w-64 rounded-r-3xl shadow-[0_12px_32px_rgba(27,29,14,0.06)] transform -translate-x-full lg:translate-x-0 transition-transform duration-300"
+            id="admin-sidebar">
+            <div class="mb-10 px-4 pt-4">
+                <h1 class="font-headline text-3xl font-bold text-[#72564c]">Admin Desk</h1>
+            </div>
+            <nav class="flex flex-col gap-2 flex-1">
+                <a class="group flex items-center gap-3 px-4 py-3 bg-[#ffffff] text-[#7d562d] rounded-xl shadow-sm font-bold scale-[0.98] transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span
+                        class="font-['Plus_Jakarta_Sans'] font-semibold tracking-wide uppercase text-xs">Dashboard</span>
+                </a>
+                <a class="group flex items-center gap-3 px-4 py-3 text-[#1b1d0e] opacity-70 hover:translate-x-1 transition-all"
+                    href="#seniors-sec">
+                    <span class="material-symbols-outlined">school</span>
+                    <span
+                        class="font-['Plus_Jakarta_Sans'] font-semibold tracking-wide uppercase text-xs">Seniors</span>
+                </a>
+                <button onclick="document.getElementById('admin-sidebar').classList.add('-translate-x-full')"
+                    class="lg:hidden mt-auto px-4 py-3 text-xs font-bold uppercase opacity-50">Close Menu</button>
+            </nav>
+        </aside>
+
+        <button onclick="document.getElementById('admin-sidebar').classList.toggle('-translate-x-full')"
+            class="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-md">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <main class="lg:ml-64 pt-20 lg:pt-24 pb-12 px-4 lg:px-12 min-h-screen">
+            <section class="max-w-6xl mx-auto space-y-12">
+                <header class="flex justify-between items-end">
+                    <div>
+                        <p class="font-label text-secondary font-semibold uppercase tracking-widest text-xs mb-2">
+                            Welcome Back</p>
+                        <h2 class="font-headline text-5xl text-on-surface">Administrator Dashboard</h2>
+                    </div>
+                </header>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-12 gap-6">
+                    <div class="col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+                        <h3 class="font-headline text-2xl mb-4">Add New Senior</h3>
+                        <div class="flex gap-4">
+                            <input id="new-senior-name" type="text"
+                                class="flex-1 rounded-xl border-outline-variant/30 px-4" placeholder="Full Name..." />
+                            <button id="add-senior-btn"
+                                class="px-8 py-3 bg-primary text-on-primary font-bold rounded-full hover:shadow-lg transition-all active:scale-95">Add
+                                Senior</button>
+                        </div>
+                    </div>
+                    <div class="col-span-4 bg-tertiary-fixed p-6 rounded-xl flex flex-col justify-between">
+                        <span class="material-symbols-outlined text-on-tertiary-fixed text-4xl">person_pin</span>
+                        <div>
+                            <p id="stats-seniors-count" class="font-headline text-4xl text-on-tertiary-fixed">0</p>
+                            <p class="text-on-tertiary-fixed/80 text-sm font-medium">Active Seniors</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seniors List -->
+                <div id="seniors-sec" class="space-y-6">
+                    <h3 class="font-headline text-3xl">Registered Seniors</h3>
+                    <div id="seniors-list" class="grid grid-cols-3 gap-6">
+                        <!-- Dynamic list -->
+                    </div>
+                </div>
+
+                <!-- Messages Feed -->
+                <div class="bg-surface-container-low p-8 rounded-3xl space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-headline text-2xl">Messages & Export</h3>
+                        <select id="senior-filter" class="rounded-xl border-outline-variant/30 text-sm">
+                            <option value="">Select a Senior...</option>
+                        </select>
+                    </div>
+                    <div id="messages-container" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                        <p class="text-on-surface-variant italic text-center py-8">Select a senior to view their
+                            letters.</p>
+                    </div>
+
+                    <div id="export-actions" class="hidden flex gap-4 pt-4 border-t border-outline-variant/20">
+                        <button id="download-pdf-btn"
+                            class="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-primary text-on-primary font-bold rounded-full hover:shadow-xl transition-all">
+                            <span class="material-symbols-outlined">picture_as_pdf</span>
+                            Download Letter Collection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bulk Export -->
+                <div
+                    class="bg-surface-dim/40 p-10 rounded-3xl border border-outline-variant/10 mt-12 flex items-center justify-between">
+                    <div>
+                        <h3 class="font-headline text-3xl mb-2">Bulk Administrative Export</h3>
+                        <p class="text-on-surface-variant max-w-md">Generate print-ready PDFs for physical distribution
+                            to nursing homes.</p>
+                    </div>
+                    <button id="export-all-btn"
+                        class="flex items-center justify-center gap-3 px-8 py-4 bg-secondary text-on-secondary font-bold rounded-full hover:shadow-xl transition-all">
+                        <span class="material-symbols-outlined">folder_zip</span>
+                        <span>Export All Seniors to PDF</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="ml-64 w-full flex flex-col items-center gap-4 text-center py-12 bg-[#fbfbe2]">
+            <div class="font-headline text-lg text-[#72564c]">Letters to Seniors</div>
+            <p class="font-body text-xs text-[#1b1d0e]/40">© 2024 Letters to Seniors • Handcrafted with love</p>
+        </footer>
+    </div>
+
+    <script src="admin.js" type="module"></script>
+</body>
+
+</html>
